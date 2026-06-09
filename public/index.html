@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Overlay</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="giftAlerts"></div>
+
+<div class="overlay-wrapper">
+    <div class="auction-card">
+        <div class="auction-header">
+            <div class="live-badge">LIVE</div>
+            <div class="auction-title">AUCTION</div>
+        </div>
+
+        <div class="item-box">
+            <span>ITEM LELANG</span>
+            <strong id="itemName">-</strong>
+        </div>
+
+        <div class="timer-box" id="timer">00:00</div>
+
+        <div class="top-bidder-box">
+            <span>TOP BIDDER</span>
+            <strong id="topBidder">-</strong>
+            <div id="highestBid">0 💎</div>
+        </div>
+
+        <div class="section-title">🏆 Top Bidders</div>
+        <div class="leaderboard" id="leaderboard"></div>
+
+        <div class="section-title">⚡ Recent Bid</div>
+        <div class="auction-history" id="history"></div>
+    </div>
+
+    <div class="winner-card" id="winnerCard">
+        <div class="winner-crown">🏆</div>
+        <div class="winner-title">WINNER</div>
+        <img
+            id="winnerAvatar"
+            class="winner-avatar"
+            src=""
+            alt="Winner Avatar"
+        />
+        <div class="winner-item" id="winnerItem">-</div>
+        <div class="winner-name" id="winnerName">-</div>
+        <div class="winner-bid" id="winnerBid">0 💎</div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/overlay.js"></script>
+
+</body>
+</html>

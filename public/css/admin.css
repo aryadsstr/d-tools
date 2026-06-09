@@ -1,0 +1,305 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0f172a;
+    color: #e5e7eb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: #020617;
+    padding: 28px;
+    border-right: 1px solid #1e293b;
+}
+
+.sidebar h2 {
+    margin: 0 0 10px;
+    color: #facc15;
+}
+
+.sidebar p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.content {
+    flex: 1;
+    padding: 32px;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.header p {
+    margin: 6px 0 0;
+    color: #94a3b8;
+}
+
+.badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.badge.online {
+    background: #16a34a;
+    color: white;
+}
+
+.badge.offline {
+    background: #dc2626;
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #f8fafc;
+}
+
+label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #020617;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #facc15;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.btn {
+    border: none;
+    padding: 12px 15px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn.start {
+    background: #16a34a;
+}
+
+.btn.stop {
+    background: #f97316;
+}
+
+.btn.reset {
+    background: #dc2626;
+}
+
+.btn.primary {
+    background: #2563eb;
+    margin-top: 18px;
+}
+
+.btn.full {
+    width: 100%;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #1f2937;
+}
+
+.status-row span {
+    color: #94a3b8;
+}
+
+.status-row strong {
+    text-align: right;
+}
+
+.timer-box {
+    margin-top: 22px;
+    padding: 22px;
+    background: #020617;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 46px;
+    font-weight: 900;
+    color: #f87171;
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #1f2937;
+}
+
+.rank {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #020617;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #facc15;
+    font-weight: 900;
+}
+
+.bidder-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.bidder-info strong {
+    color: #f8fafc;
+}
+
+.bidder-info span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.bidder-point {
+    color: #00ff99;
+    font-weight: 900;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-header h2 {
+    margin: 0;
+}
+
+.clickable {
+    cursor: pointer;
+}
+
+.collapse-content {
+    margin-top: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+.btn.small {
+    padding: 7px 11px;
+    font-size: 12px;
+    background: #334155;
+}
+
+.empty {
+    color: #94a3b8;
+}
+
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .timer-box {
+        font-size: 32px;
+    }
+
+    .leaderboard-row {
+        grid-template-columns: 50px 1fr;
+    }
+
+    .bidder-point {
+        grid-column: 2;
+        margin-top: 6px;
+    }
+}

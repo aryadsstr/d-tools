@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Auction Admin</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>🎬 Live Auction</h2>
+        <p>TikTok Gift Auction Panel</p>
+    </aside>
+
+    <main class="content">
+        <div class="header">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Control lelang dan monitor bid realtime.</p>
+            </div>
+            <a class="btn primary" href="/auth/tiktok">
+                Login with TikTok
+            </a>
+            <div class="badge offline" id="connectionBadge">
+                OFFLINE
+            </div>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <h2>TikTok Live Connection</h2>
+
+                <label>Username TikTok</label>
+                <input id="tiktokUsername" placeholder="contoh: aryadisastra63">
+
+                <button class="btn primary full" onclick="connectTikTokLive()">Connect Live</button>
+            </section>
+
+            <section class="card">
+                <h2>Start Auction</h2>
+
+                <label>Nama Item</label>
+                <input id="itemName" value="VIP Gamepass">
+
+                <label>Durasi Detik</label>
+                <input id="duration" type="number" value="60">
+
+                <div class="actions">
+                    <button class="btn start" onclick="startAuction()">Start</button>
+                    <button class="btn stop" onclick="stopAuction()">Stop Winner</button>
+                    <button class="btn reset" onclick="resetAuction()">Reset</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header clickable" onclick="toggleTestGift()">
+                    <h2>Test Gift</h2>
+                    <button class="btn small" id="testGiftToggle">Show</button>
+                </div>
+
+                <div id="testGiftContent" class="collapse-content hidden">
+                    <label>Username</label>
+                    <input id="username" value="arya">
+
+                    <label>Nickname</label>
+                    <input id="nickname" value="Arya">
+
+                    <label>Gift Name</label>
+                    <input id="giftName" value="Rose">
+
+                    <label>Diamond Count</label>
+                    <input id="diamondCount" type="number" value="1">
+
+                    <label>Quantity</label>
+                    <input id="repeatCount" type="number" value="1">
+
+                    <button class="btn primary full" onclick="sendTestGift()">Kirim Gift Test</button>
+                </div>
+            </section>
+
+            <section class="card status-card">
+                <h2>Live Status</h2>
+
+                <div class="status-row">
+                    <span>Item</span>
+                    <strong id="statusItem">-</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>Top Bidder</span>
+                    <strong id="statusBidder">-</strong>
+                </div>
+
+                <div class="status-row">
+                    <span>Bid</span>
+                    <strong id="statusBid">0 Points</strong>
+                </div>
+
+                <div class="timer-box" id="statusTimer">00:00</div>
+            </section>
+
+            <section class="card">
+                <h2>Leaderboard</h2>
+                <div class="leaderboard" id="statusLeaderboard">
+                    <div class="empty">Belum ada bidder</div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/admin.js"></script>
+
+</body>
+</html>
